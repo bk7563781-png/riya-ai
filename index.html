@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Riya — your personal AI work assistant">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Riya AI</title>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="orb">R</div><div><b>RIYA</b><small>Personal AI assistant</small></div></div>
+      <button class="nav active" data-tab="chat">✦ &nbsp; Chat</button>
+      <button class="nav" data-tab="learn">▤ &nbsp; Teach Riya</button>
+      <button class="nav" data-tab="memory">🧠 &nbsp; Memory</button>
+      <button class="nav" data-tab="tasks">✓ &nbsp; My tasks</button>
+      <button class="nav" data-tab="settings">⚙ &nbsp; Settings</button>
+      <div class="side-note"><span class="dot"></span> Starter workspace<br><small>Your learning notes stay in this browser.</small></div>
+    </aside>
+
+    <main class="main">
+      <header><div><span class="eyebrow">YOUR WORKSPACE</span><h1 id="page-title">Hello! I'm Riya.</h1></div><span class="mode-pill" id="mode-label">Manual + automatic</span></header>
+
+      <section id="chat" class="panel shown">
+        <div class="welcome">
+          <div class="big-orb">R</div>
+          <h2>What shall we work on?</h2>
+          <p>Tell me what you need. Teach me your preferred way of working in the Teach Riya section.</p>
+          <div class="suggestions">
+            <button class="suggestion">Help me plan a project</button>
+            <button class="suggestion">Write a YouTube story</button>
+            <button class="suggestion">Organise my tasks</button>
+          </div>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <form id="chat-form" class="composer">
+          <textarea id="message-input" rows="2" placeholder="Message Riya..." required></textarea>
+          <button class="send" type="submit" aria-label="Send message">➤</button>
+        </form>
+        <p class="disclaimer">Starter version: AI replies are not connected yet. Your notes and tasks work locally.</p>
+      </section>
+
+      <section id="learn" class="panel">
+        <div class="section-intro"><span class="eyebrow">LEARNING LIBRARY</span><h2>Teach Riya how you work</h2><p>Add rules, examples, style preferences or processes. Riya can use these notes when an AI model is connected.</p></div>
+        <form id="learn-form" class="card">
+          <label for="lesson-title">What are you teaching?</label>
+          <input id="lesson-title" placeholder="Example: My YouTube thumbnail style" required>
+          <label for="lesson-body">Instructions or example</label>
+          <textarea id="lesson-body" rows="5" placeholder="Explain the steps, style, rules or example..." required></textarea>
+          <button class="primary" type="submit">Save lesson</button>
+        </form>
+        <h3>Saved lessons</h3><div id="lessons" class="item-list"></div>
+      </section>
+
+      <section id="memory" class="panel">
+        <div class="section-intro"><span class="eyebrow">PERSONAL MEMORY</span><h2>What Riya should remember</h2><p>Save useful, non-sensitive preferences and project details. These entries persist in this browser on this device.</p></div>
+        <form id="memory-form" class="card">
+          <label for="memory-title">Memory title</label>
+          <input id="memory-title" placeholder="Example: My preferred video format" required>
+          <label for="memory-body">What should Riya remember?</label>
+          <textarea id="memory-body" rows="4" placeholder="Write a preference or useful project detail..." required></textarea>
+          <button class="primary" type="submit">Save memory</button>
+        </form>
+        <div class="card safety"><b>Private memory — prototype limitation</b><p>These notes are stored only in this browser's local storage. They do not sync across devices yet and are not encrypted cloud storage. Cross-device private memory needs sign-in, a secure backend, encrypted storage, access controls and a delete/export feature. Do not store passwords, financial details or sensitive personal information.</p></div>
+        <h3>Saved memories</h3><div id="memories-list" class="item-list"></div>
+      </section>
+
+      <section id="tasks" class="panel">
+        <div class="section-intro"><span class="eyebrow">TASK MANAGER</span><h2>Your work, organised</h2><p>Create tasks and track what needs your attention.</p></div>
+        <form id="task-form" class="card inline-form">
+          <input id="task-input" placeholder="Add a task..." required>
+          <button class="primary" type="submit">Add task</button>
+        </form>
+        <div id="tasks-list" class="item-list"></div>
+      </section>
+
+      <section id="settings" class="panel">
+        <div class="section-intro"><span class="eyebrow">PREFERENCES</span><h2>Make Riya yours</h2><p>Choose how much control Riya should have. Important actions should always require your approval.</p></div>
+        <div class="card">
+          <label for="work-mode">Working mode</label>
+          <select id="work-mode"><option value="manual">Manual — ask before each step</option><option value="both">Both — suggest and automate approved tasks</option></select>
+          <p class="hint">Automatic mode in this starter is a preference only. No external actions are performed.</p>
+          <label for="assistant-name">Assistant name</label><input id="assistant-name" value="Riya">
+          <button class="primary" id="save-settings">Save preferences</button>
+        </div>
+        <div class="card safety"><b>Privacy and safety</b><p>Lessons and tasks are stored in this browser's local storage. Do not save passwords, payment details, or highly sensitive information here. No AI provider is connected yet.</p></div>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
